@@ -1,10 +1,12 @@
 import express, { type Express, type Request, type Response} from 'express';
 import { handlerReadiness } from './api/readiness.js';
+import { middlewareLogResponse } from './middleware/logResponse.js';
 
 function main() {
     const app: Express = express();
     const PORT = 8080;
 
+    app.use(middlewareLogResponse);
     app.use("/app", express.static("./src/app"));
     app.get("/healthz", handlerReadiness);
     app.listen(PORT, () => {
