@@ -10,3 +10,7 @@ export async function createUser(user: NewUser): Promise<User | undefined> {
 
     return result;
 }
+
+export async function deleteAllUsers() {
+    await db.delete(users);
+}

@@ -1,5 +1,5 @@
 import { type Request, type Response } from 'express';
-import { BadRequestError } from '../middleware/error.js';
+import { BadRequestError } from './errors.js';
 
 const bannedWords = ["kerfuffle", "sharbert", "fornax"];
 
