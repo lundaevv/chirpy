@@ -1,4 +1,5 @@
 import { type Request, type Response } from 'express';
+import { BadRequestError } from '../middleware/error.js';
 
 export function handlerLenValidation(req: Request, res: Response): void {
     type parameters = {
@@ -8,7 +9,7 @@ export function handlerLenValidation(req: Request, res: Response): void {
     const params: parameters = req.body;
 
     if (params.body.length > 140) {
-        throw new Error("Chirp is too long");
+        throw new BadRequestError("Chirp is too long. Max length is 140");
     }
 
     const wordArr = params.body.split(" ");
