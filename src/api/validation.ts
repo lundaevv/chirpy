@@ -8,13 +8,22 @@ export function handlerLenValidation(req: Request, res: Response): void {
     const params: parameters = req.body;
 
     if (params.body.length > 140) {
-        res.status(400).send({
-            "error": "Chirp is too long"
-        });
-        return;
+        throw new Error("Chirp is too long");
     }
 
+    const wordArr = params.body.split(" ");
+    const banned = ["kerfuffle", "sharbert", "fornax"];
+
+    const cleanedBody = wordArr
+        .map((word) => {
+            if (banned.includes(word.toLowerCase())) {
+                return "****";
+            }
+            return word;
+        })
+        .join(" ");
+
     res.send({
-        "valid": true
+        "cleanedBody": cleanedBody
     });
 }

@@ -4,6 +4,7 @@ import { middlewareLogResponse } from './middleware/logResponse.js';
 import { middlewareMetricsInc } from './middleware/metrics.js';
 import { handlerRequestsCount, handlerResetRequestsCount } from './api/requestsCount.js';
 import { handlerLenValidation } from './api/validation.js';
+import { errorHandler } from './middleware/error.js';
 
 
 function main() {
@@ -17,6 +18,8 @@ function main() {
     app.get("/admin/metrics", handlerRequestsCount);
     app.post("/admin/reset", handlerResetRequestsCount);
     app.post("/api/validate_chirp", handlerLenValidation);
+
+    app.use(errorHandler);
 
     app.listen(PORT, () => {
         console.log(`Server is running at http://localhost:${PORT}`);
