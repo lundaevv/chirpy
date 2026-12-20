@@ -2,7 +2,7 @@ import { type Request, type Response } from 'express';
 import { config } from '../config.js';
 
 export function handlerRequestsCount(req: Request, res: Response): void {
-    const requestsCount = config.fileServerHits;
+    const requestsCount = config.api.fileServerHits;
     res.set("Content-Type", "text/html; charset=utf-8");
     res.send(
         `<html>
@@ -15,8 +15,8 @@ export function handlerRequestsCount(req: Request, res: Response): void {
 }
 
 export function handlerResetRequestsCount(req: Request, res: Response): void {
-    config.fileServerHits = 0;
-    const requestsCount = config.fileServerHits;
+    config.api.fileServerHits = 0;
+    const requestsCount = config.api.fileServerHits;
     res.set("Content-Type", "text/plain; charset=utf-8");
     res.send(`Hits: ${requestsCount}`);
 }

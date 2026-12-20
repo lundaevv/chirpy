@@ -1,11 +1,12 @@
 import { db } from "../index.js";
-import { NewUser, users } from "../schema.js";
+import { users, type NewUser, type User } from "../schema.js";
 
-export async function createUser(user: NewUser) {
-  const [result] = await db
-    .insert(users)
-    .values(user)
-    .onConflictDoNothing()
-    .returning();
-  return result;
+export async function createUser(user: NewUser): Promise<User | undefined> {
+    const [result] = await db
+      .insert(users)
+      .values(user)
+      .onConflictDoNothing()
+      .returning();
+
+    return result;
 }

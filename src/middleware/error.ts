@@ -1,28 +1,9 @@
-import { NextFunction, Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 
-export class BadRequestError extends Error {
-    constructor(message: string) {
-        super(message);
-    }
-}
-
-export class UnauthorizedError extends Error {
-    constructor(message: string) {
-        super(message);
-    }
-}
-
-export class ForbiddenError extends Error {
-    constructor(message: string) {
-        super(message);
-    }
-}
-
-export class NotFoundError extends Error {
-    constructor(message: string) {
-        super(message);
-    }
-}
+export class BadRequestError extends Error {}
+export class UnauthorizedError extends Error {}
+export class ForbiddenError extends Error {}
+export class NotFoundError extends Error {}
 
 export function errorHandler(
     err: Error,
@@ -30,6 +11,15 @@ export function errorHandler(
     res: Response,
     next: NextFunction,
 ) {
+    if (
+        err instanceof SyntaxError &&
+        "type" in err &&
+        err.type === "entity.parse.failed"
+    ) {
+        res.status(400).json({ error: "Invalid JSON" });
+        return;
+    }
+
     if (err instanceof BadRequestError) {
         res.status(400).json({ error: err.message });
     } else if (err instanceof UnauthorizedError) {

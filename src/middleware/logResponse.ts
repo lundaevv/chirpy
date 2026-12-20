@@ -1,4 +1,4 @@
-import { NextFunction, type Request, type Response } from 'express';
+import type { NextFunction, Request, Response } from "express";
 
 export function middlewareLogResponse(req: Request, res: Response, next: NextFunction) {
     res.on("finish", () => {

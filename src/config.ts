@@ -1,19 +1,48 @@
+import type { MigrationConfig } from "drizzle-orm/migrator";
+
 process.loadEnvFile();
 
 type APIConfig = {
     fileServerHits: number;
-    dbURL: string;
+    port: number;
 };
 
-export const config: APIConfig = {
-    fileServerHits: 0,
-    dbURL: envOrThrow("DB_URL"),
+type DBConfig = {
+    url: string;
+    migrationConfig: MigrationConfig;
+};
+
+type Config = {
+    api: APIConfig;
+    db: DBConfig;
+};
+
+const migrationConfig: MigrationConfig = {
+    migrationsFolder: "./src/db/migrations",
+};
+
+const port = Number(envOrThrow("PORT"));
+
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("Invalid PORT value");
 }
+
+export const config: Config = {
+    api: {
+        fileServerHits: 0,
+        port,
+    },
+    db: {
+        url: envOrThrow("DB_URL"),
+        migrationConfig,
+    },
+};
 
 function envOrThrow(key: string): string {
     const value = process.env[key];
-    if (value === undefined) {
-        throw new Error(`error: Missing ${key} .env variable!`);
+    if (!value?.trim()) {
+        throw new Error(`Missing environment variable ${key}`);
     }
+
     return value;
 }

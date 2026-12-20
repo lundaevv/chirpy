@@ -1,4 +1,8 @@
-import express, { type Express, type Request, type Response } from 'express';
+import express, { type Express } from "express";
+import postgres from 'postgres';
+import { migrate } from "drizzle-orm/postgres-js/migrator";
+import { drizzle } from "drizzle-orm/postgres-js";
+import { config } from './config.js';
 import { handlerReadiness } from './api/readiness.js';
 import { middlewareLogResponse } from './middleware/logResponse.js';
 import { middlewareMetricsInc } from './middleware/metrics.js';
@@ -7,9 +11,20 @@ import { handlerLenValidation } from './api/validation.js';
 import { errorHandler } from './middleware/error.js';
 
 
-function main() {
+async function main() {
     const app: Express = express();
-    const PORT = 8080;
+    const PORT = config.api.port;
+
+    const migrationClient = postgres(config.db.url, { max: 1 });
+
+    try {
+        await migrate(
+            drizzle(migrationClient),
+            config.db.migrationConfig
+        );
+    } finally {
+        await migrationClient.end();
+    }
 
     app.use(middlewareLogResponse);
     app.use(express.json());
